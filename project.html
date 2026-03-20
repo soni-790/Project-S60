@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Virtual Assistant - 24/7 Smart Helper</title>
+    <link rel="stylesheet" href="project.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <span>AI<span class="highlight">Assistant</span></span>
+                </div>
+                
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#assistant">Assistant</a></li>
+                    <li><a href="#tasks">Tasks</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="theme-btn" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="login-btn" id="loginBtn">Login</button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Home Section -->
+            <section id="home" class="section">
+                <div class="home-content">
+                    <div class="home-text">
+                        <h1>Your 24/7 <span class="gradient-text">AI Virtual Assistant</span></h1>
+                        <p>Available anytime, anywhere. Get instant help with tasks, queries, and voice commands.</p>
+                        
+                        <div class="features-quick">
+                            <div class="quick-feature">
+                                <i class="fas fa-clock"></i>
+                                <span>24/7 Available</span>
+                            </div>
+                            <div class="quick-feature">
+                                <i class="fas fa-microphone"></i>
+                                <span>Voice Commands</span>
+                            </div>
+                            <div class="quick-feature">
+                                <i class="fas fa-tasks"></i>
+                                <span>Task Creation</span>
+                            </div>
+                        </div>
+
+                        <button class="cta-btn" id="startChatBtn">
+                            Start Chatting <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="home-image">
+                        <div class="assistant-avatar">
+                            <i class="fas fa-robot"></i>
+                            <div class="pulse-ring"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features" class="section">
+                <h2 class="section-title">Amazing <span class="gradient-text">Features</span></h2>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>24/7 Virtual Assistant</h3>
+                        <p>Always here to help you, day or night. Never wait for support again.</p>
+                        <div class="feature-status">
+                            <span class="status-dot online"></span>
+                            <span>Always Online</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h3>Smart Query Resolution</h3>
+                        <p>Get instant answers to your questions with AI-powered responses.</p>
+                        <div class="demo-query">
+                            <input type="text" placeholder="Ask me anything..." id="demoQueryInput">
+                            <button id="demoQueryBtn"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                        <div id="demoResponse" class="demo-response"></div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3>Task Creation via Chat</h3>
+                        <p>Create and manage tasks just by chatting with the assistant.</p>
+                        <div class="task-demo">
+                            <button class="demo-task-btn" id="demoTaskBtn">
+                                <i class="fas fa-plus"></i> Add Demo Task
+                            </button>
+                            <div class="demo-tasks" id="demoTasks">
+                                <div class="demo-task-item">
+                                    <input type="checkbox">
+                                    <span>Reply to emails</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Quick Actions</h3>
+                        <p>Common tasks with just one click.</p>
+                        <div class="quick-actions-demo">
+                            <button class="quick-action-btn" data-action="email">
+                                <i class="fas fa-envelope"></i> Send Email
+                            </button>
+                            <button class="quick-action-btn" data-action="calendar">
+                                <i class="fas fa-calendar"></i> Schedule
+                            </button>
+                            <button class="quick-action-btn" data-action="reminder">
+                                <i class="fas fa-bell"></i> Remind Me
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h3>Voice Commands</h3>
+                        <p>Talk to your assistant naturally. Supports multiple commands.</p>
+                        <div class="voice-demo">
+                            <button class="voice-btn" id="voiceDemoBtn">
+                                <i class="fas fa-microphone"></i>
+                                Click to Simulate Voice
+                            </button>
+                            <p id="voiceResult">Try saying "create task" or "what's the time"</p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 6: Context Awareness -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Context-Aware Responses</h3>
+                        <p>Remembers conversation context for natural interactions.</p>
+                        <div class="context-demo">
+                            <p class="context-message">Previous: "Set reminder for meeting"</p>
+                            <p class="context-response">AI: "What time is your meeting?"</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Assistant Section -->
+            <section id="assistant" class="section">
+                <h2 class="section-title">Chat with <span class="gradient-text">Assistant</span></h2>
+                
+                <div class="chat-container">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="assistant-info">
+                            <i class="fas fa-robot"></i>
+                            <div>
+                                <h3>AI Assistant</h3>
+                                <span class="status"><span class="status-dot online"></span> Online 24/7</span>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="clear-chat" id="clearChat">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message assistant">
+                            <div class="message-content">
+                                <i class="fas fa-robot"></i>
+                                <div class="message-text">
+                                    Hello! I'm your 24/7 virtual assistant. How can I help you today?
+                                </div>
+                            </div>
+                            <span class="message-time">Just now</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Bar -->
+                    <div class="quick-actions-bar">
+                        <button class="quick-chat-action" data-quick="time">
+                            <i class="fas fa-clock"></i> Time
+                        </button>
+                        <button class="quick-chat-action" data-quick="date">
+                            <i class="fas fa-calendar"></i> Date
+                        </button>
+                        <button class="quick-chat-action" data-quick="task">
+                            <i class="fas fa-tasks"></i> Add Task
+                        </button>
+                        <button class="quick-chat-action" data-quick="joke">
+                            <i class="fas fa-smile"></i> Joke
+                        </button>
+                    </div>
+
+                    <!-- Voice Input Bar -->
+                    <div class="voice-input-bar" id="voiceInputBar">
+                        <div class="voice-wave">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <p>Listening... speak now</p>
+                        <button class="cancel-voice" id="cancelVoice">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-container">
+                        <button class="voice-input-btn" id="voiceInputBtn">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Type your message...">
+                        <button class="send-btn" id="sendMessage">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section id="tasks" class="section">
+                <h2 class="section-title">My <span class="gradient-text">Tasks</span></h2>
+                
+                <div class="tasks-container">
+                    <!-- Add Task -->
+                    <div class="add-task">
+                        <input type="text" id="taskInput" placeholder="Add a new task...">
+                        <button id="addTaskBtn">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+
+                    <!-- Task Filters -->
+                    <div class="task-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+
+                    <!-- Tasks List -->
+                    <div class="tasks-list" id="tasksList">
+                        <!-- Tasks will be added here dynamically -->
+                    </div>
+
+                    <!-- Task Stats -->
+                    <div class="task-stats">
+                        <span id="taskCount">0 tasks remaining</span>
+                        <button id="clearCompleted">Clear Completed</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="section">
+                <h2 class="section-title">Get in <span class="gradient-text">Touch</span></h2>
+                
+                <div class="contact-container">
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Enter your name">
+                            <div class="error" id="nameError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Enter your email">
+                            <div class="error" id="emailError"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Type your message..."></textarea>
+                            <div class="error" id="messageError"></div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            Send Message <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+
+                    <div class="contact-info">
+                        <div class="info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h4>24/7 Availability</h4>
+                                <p>Always here to help</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4>Quick Support</h4>
+                                <p>Instant responses</p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-globe"></i>
+                            <div>
+                                <h4>Anywhere Access</h4>
+                                <p>From any device</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-robot"></i> AI Assistant</h3>
+                    <p>Your 24/7 intelligent virtual helper for tasks, queries, and more.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#assistant">Assistant</a></li>
+                        <li><a href="#tasks">Tasks</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>24/7 Support</li>
+                        <li>Voice Commands</li>
+                        <li>Task Management</li>
+                        <li>Quick Actions</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Virtual Assistant. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login to Assistant</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password">
+                </div>
+                <button type="submit" class="modal-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Notification</span>
+    </div>
+
+    <script src="project.js"></script>
+</body>
+</html>
